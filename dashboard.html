@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield Pro - Enterprise Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pro.css') }}">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="matrix-bg"></div>
+
+    <!-- Top Navigation -->
+    <nav class="navbar glass">
+        <div class="nav-brand">
+            <i class="fas fa-shield-halved"></i>
+            <span>CYBERSHIELD PRO</span>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#" class="nav-link active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-chart-line"></i> Analytics</a></li>
+            <li><a href="#" class="nav-link"><i class="fas fa-cog"></i> Settings</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="dashboard">
+        <!-- Target Control -->
+        <section class="target-control">
+            <div class="target-card glass">
+                <div class="target-header">
+                    <i class="fas fa-crosshairs target-icon"></i>
+                    <h2>Active Target</h2>
+                </div>
+                <div class="target-display">
+                    <span class="target-ip" id="targetIP">{{ target }}</span>
+                    <button class="btn-edit" onclick="editTarget()">
+                        <i class="fas fa-edit"></i> Edit Target
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Action Buttons -->
+        <section class="quick-actions">
+            <h3><i class="fas fa-rocket"></i> Quick Launch</h3>
+            <div class="action-grid">
+                <button class="action-btn recon" onclick="launchTool('osint')">
+                    <i class="fas fa-binoculars"></i>
+                    <span>OSINT</span>
+                </button>
+                <button class="action-btn scan" onclick="launchTool('nmap')">
+                    <i class="fas fa-scanner"></i>
+                    <span>Nmap</span>
+                </button>
+                <button class="action-btn vuln" onclick="launchTool('nikto')">
+                    <i class="fas fa-bug"></i>
+                    <span>Nikto</span>
+                </button>
+                <button class="action-btn exploit" onclick="launchTool('sqlmap')">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <span>SQLMap</span>
+                </button>
+                <button class="action-btn brute" onclick="launchTool('hydra')">
+                    <i class="fas fa-key"></i>
+                    <span>Hydra</span>
+                </button>
+                <button class="action-btn defense" onclick="launchTool('wireshark')">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Wireshark</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Live Terminal -->
+        <section class="terminal-section">
+            <div class="terminal-header">
+                <i class="fas fa-terminal"></i>
+                <h3>Live Operations Terminal</h3>
+                <button class="btn-clear" onclick="clearLogs()">Clear</button>
+            </div>
+            <div class="terminal" id="terminalOutput">
+                <div class="prompt">$ CyberShield Pro v2.0 initialized</div>
+                <div class="prompt">$ Target locked: {{ target }}</div>
+                <div class="prompt">$ Ready for operations...</div>
+            </div>
+        </section>
+
+        <!-- Status Cards -->
+        <section class="status-cards">
+            <div class="status-card uptime">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h4>Uptime</h4>
+                    <span class="status-value" id="uptime">99.9%</span>
+                </div>
+            </div>
+            <div class="status-card threats">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div>
+                    <h4>Threats</h4>
+                    <span class="status-value" id="threats">0</span>
+                </div>
+            </div>
+            <div class="status-card reports">
+                <i class="fas fa-file-alt"></i>
+                <div>
+                    <h4>Reports</h4>
+                    <button class="btn-download" onclick="downloadReports()">Download All</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Target Edit -->
+    <div id="targetModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3><i class="fas fa-target"></i> Set Target</h3>
+            <input type="text" id="newTarget" placeholder="127.0.0.1 or domain.com" value="{{ target }}">
+            <button class="btn-primary" onclick="saveTarget()">Apply Target</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

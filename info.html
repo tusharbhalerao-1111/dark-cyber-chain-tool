@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recon | CyberShield Pro</title>
+    <link rel="stylesheet" href="/static/css/pro.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Include navbar from dashboard -->
+    <div class="module-page">
+        <h1><i class="fas fa-binoculars"></i> Intelligence Gathering</h1>
+        <div class="tool-grid">
+            <div class="tool-card" onclick="runTool('osint')">
+                <i class="fas fa-globe"></i>
+                <h3>theHarvester</h3>
+                <p>OSINT Collection</p>
+            </div>
+            <div class="tool-card" onclick="runTool('dnsrecon')">
+                <i class="fas fa-dns"></i>
+                <h3>DNS Recon</h3>
+                <p>Domain Enumeration</p>
+            </div>
+        </div>
+        <div id="recon-logs" class="logs-container"></div>
+    </div>
+    <script>let currentLogs = '';</script>
+</body>
+</html>
